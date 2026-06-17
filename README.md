@@ -6,7 +6,7 @@
 
 **Tech Stack:** C++ · JUCE Framework · OOP 
 
-🎬 **[Video Demo]()** 
+🎬 **[Video Demo](https://drive.google.com/file/d/1cdjIHFKE7FVOAAjDe7IyB3bLyp72fvY-/view?usp=sharing)** 
 
 📄 **[View Project Report](docs/report.pdf)**
 
