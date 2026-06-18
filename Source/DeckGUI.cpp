@@ -14,7 +14,7 @@ DeckGUI::DeckGUI(DJAudioPlayer* _player,
                 * of AudioFormatManager and AudioThumbnailCache, and two theme colour inputs */
                 waveformDisplay(formatManagerToUse, cacheToUse, _colour, _colour2), 
 
-                //// START OF CODE I WROTE MYSELF ////
+                
 
                 /** Track is not playing initially
                 * initializing playing and replaying to false */
@@ -22,14 +22,12 @@ DeckGUI::DeckGUI(DJAudioPlayer* _player,
                 /** Storing input theme colours of deck in local variables*/
                 colour(_colour), colour2(_colour2)
                 
-                //// END OF CODE I WROTE MYSELF ////
 {
     /** Adding components of the deck */
     addAndMakeVisible(volSlider);
     addAndMakeVisible(speedSlider);
     addAndMakeVisible(posSlider);
 
-    //// START OF CODE I WROTE MYSELF ////
 
     addAndMakeVisible(volSliderLabel);
     addAndMakeVisible(speedSliderLabel);
@@ -40,14 +38,12 @@ DeckGUI::DeckGUI(DJAudioPlayer* _player,
     addAndMakeVisible(waveformDisplay);
     addAndMakeVisible(cueList);
 
-    //// END OF CODE I WROTE MYSELF ////
     
     /** Adding listeners to buttons and sliders*/
     volSlider.addListener(this);
     speedSlider.addListener(this);
     posSlider.addListener(this);
 
-    //// START OF CODE I WROTE MYSELF ////
 
     playingButton.addListener(this);
     moveForwardButton.addListener(this);
@@ -61,7 +57,6 @@ DeckGUI::DeckGUI(DJAudioPlayer* _player,
     volSlider.setValue(0.5);
     posSlider.setRange(0.0,1.0);
 
-    //// END OF CODE I WROTE MYSELF ////
 
     /** Starting timer callbacks with an interval of 500 milliseconds*/
     startTimer(500);
@@ -78,7 +73,6 @@ DeckGUI::~DeckGUI()
 * takes input of graphic context */
 void DeckGUI::paint (juce::Graphics& g)
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Setting the colour of the replay button to blue*/
     replayButton.setColour(TextButton::buttonColourId, Colours::blue);
@@ -157,13 +151,11 @@ void DeckGUI::paint (juce::Graphics& g)
     /** Setting the shape of the moveBackwardButton to the shape moveBackwardPath*/
     moveBackwardButton.setShape(moveBackwardPath, true, true, true);  
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 //defines layout of child components when size changes
 void DeckGUI::resized()
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** rowH stores a tenth of the deck height,
         to help place elements according to ten rows */
@@ -204,13 +196,11 @@ void DeckGUI::resized()
     volSliderLabel.setBounds(getWidth() - 3*diameter/4, rowH * 7, diameter/2, rowH);
     speedSliderLabel.setBounds(cueListWidth +diameter/4, rowH * 7, diameter/2, rowH);
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** Event listeners for when buttons are clicked */
 void DeckGUI::buttonClicked(Button* button)
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** If playingButton is clicked, function playOrPause is called */
     if (button == &playingButton)
@@ -233,7 +223,6 @@ void DeckGUI::buttonClicked(Button* button)
         moveBackward();
     }
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** Event listeners for when sliders are adjusted */
@@ -267,7 +256,6 @@ void DeckGUI::timerCallback()
         so the playhead on the waveform appears at the updated position of the audio player */
     waveformDisplay.setPositionRelative(player->getPositionRelative());
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** The cues in the waveform display are set to the relative cue positions from cueList,
      * so the waveform display shows updated cues */
@@ -282,10 +270,8 @@ void DeckGUI::timerCallback()
     * If replaying is disabled, it calls pause to stop the player. */
     trackReachedEnd();
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
-//// START OF CODE I WROTE MYSELF ////
 
 /** This function takes an input URL and loads it into the deck */
 void DeckGUI::fileFromPlaylist(URL inputURL)
@@ -420,5 +406,4 @@ void DeckGUI::trackReachedEnd()
     }
 }
 
-//// END OF CODE I WROTE MYSELF ////
 

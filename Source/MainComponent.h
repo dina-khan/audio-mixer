@@ -53,11 +53,9 @@ private:
     * passing input theme colours chartreuse and blueviolet */
     DeckGUI DeckGUI1{ &player1 , formatManager, thumbCache, 
 
-                    //// START OF CODE I WROTE MYSELF ////
 
                     Colours::chartreuse, Colours::blueviolet };
 
-                    //// END OF CODE I WROTE MYSELF ////
 
     /** Creating an instance of DJAudioPlayer, passing input formatManager */
     DJAudioPlayer player2{ formatManager };
@@ -68,16 +66,13 @@ private:
     * passing input theme colours blueviolet and chartreuse */
     DeckGUI DeckGUI2{ &player2 , formatManager, thumbCache, 
 
-                    //// START OF CODE I WROTE MYSELF ////
 
                     Colours::blueviolet, Colours::chartreuse };
 
-                    //// END OF CODE I WROTE MYSELF ////
 
     /** Creating a mixer source to mix output of two audio players */
     MixerAudioSource mixerSource;
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Storing a file called "playlist.txt" from the users desktop directory.
     * This file is for persistently saving track names for the playlist corresponding to the first deck */
@@ -107,7 +102,6 @@ private:
     * Passing input theme colours blueviolet and chartreuse */
     PlaylistComponent playlistComponent2{ &DeckGUI2 , file2, URLfile2, Colours::blueviolet, Colours::chartreuse };
 
-    //// END OF CODE I WROTE MYSELF ////
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MainComponent)
 };

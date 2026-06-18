@@ -28,13 +28,11 @@ public:
     * The constructor passes the files to loadPlaylist(), to load track names and URLs to private vectors
     * The constructor also adds child components to the GUI, and adds listeners */
     PlaylistComponent(
-                    //// START OF CODE I WROTE MYSELF ////
 
                     DeckGUI* deckGUI, 
                     File file, File URLfile, 
                     Colour colour, Colour colour2);
 
-                    //// END OF CODE I WROTE MYSELF ////
 
     /** Destructor 
     * Saves the playlist track names and URLs to text files */
@@ -84,7 +82,6 @@ public:
     * takes input pointer to the clicked button */
     void buttonClicked(Button* button) override;
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Event listener function for when a cell is clicked 
     * Takes input of row index, column id, and information about the mouse event
@@ -99,7 +96,6 @@ public:
     * Finally, the table is updated to display the matched tracks */
     void textEditorTextChanged(TextEditor& ) override;
 
-    //// END OF CODE I WROTE MYSELF ////
 
 private:
     /** Creating a dialog to choose a file */
@@ -108,7 +104,6 @@ private:
     /** Creating a table component to store playlist*/
     TableListBox tableComponent;
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Creating a text editor to search the playlist */
     TextEditor searchPlaylist;
@@ -170,7 +165,6 @@ private:
     * Returns the vector */
     std::vector<String> extractFileContentsToVector(File file);
 
-    //// END OF CODE I WROTE MYSELF ////
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (PlaylistComponent)
 };

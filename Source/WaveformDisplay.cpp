@@ -12,12 +12,10 @@ WaveformDisplay::WaveformDisplay(AudioFormatManager& formatManagerToUse,
     /** Initializing the playhead position to 0 */
     position(0),
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Storing input theme colours in local variables */
     colour(_colour), colour2(_colour2)
 
-    //// END OF CODE I WROTE MYSELF ////
 {
     /** adding a change listener */
     audioThumb.addChangeListener(this);
@@ -30,22 +28,18 @@ WaveformDisplay::~WaveformDisplay()
 
 void WaveformDisplay::paint (juce::Graphics& g)
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Setting the background colour to the second theme colour */
     g.fillAll (colour2);   
 
-    //// END OF CODE I WROTE MYSELF ////
 
     /** If a file has been loaded */
     if (fileLoaded)
     {
-        //// START OF CODE I WROTE MYSELF ////
 
         /** Setting the colour of the waveform to the first theme colour */
         g.setColour(colour);
 
-        //// END OF CODE I WROTE MYSELF ////
 
         /** Drawing the waveform */
         audioThumb.drawChannel(g,
@@ -55,7 +49,6 @@ void WaveformDisplay::paint (juce::Graphics& g)
                                 0,
                                 1.0f);
 
-        //// START OF CODE I WROTE MYSELF ////
 
         /** For loop iterates over all cues */
         for (unsigned int i = 0; i < cues.size(); ++i)
@@ -71,12 +64,10 @@ void WaveformDisplay::paint (juce::Graphics& g)
         /** Drawing a rectangle to represent the playhead */
         g.drawRect(position * getWidth(), 0, 2, getHeight());
 
-        //// END OF CODE I WROTE MYSELF ////
     }
     /** If a file has not been loaded yet */
     else
     {
-        //// START OF CODE I WROTE MYSELF ////
 
         /** Drawing text to instruct the user to select a file from the playlist */
         g.setFont(15.0f);
@@ -84,7 +75,6 @@ void WaveformDisplay::paint (juce::Graphics& g)
         g.drawText("Click on a track from the playlist", getLocalBounds(),
             juce::Justification::centred, true);  
 
-        //// END OF CODE I WROTE MYSELF ////
     }
 }
 
@@ -124,7 +114,6 @@ void WaveformDisplay::setPositionRelative(double pos)
     
 }
 
-//// START OF CODE I WROTE MYSELF ////
 
 /** This function sets the private vector of cues to the input vector,
     and repaints the waveform to display updated cue positions */
@@ -136,4 +125,3 @@ void WaveformDisplay::updateCues(std::vector<double> _cues)
     repaint();
 }
 
-//// END OF CODE I WROTE MYSELF ////

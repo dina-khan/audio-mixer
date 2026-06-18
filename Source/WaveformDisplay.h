@@ -42,7 +42,6 @@ public:
     * so the playhead appears at the audio player position */
     void setPositionRelative(double pos);
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** This function is called by DeckGUI with an input 
         vector of doubles representing relative cue positions.
@@ -50,7 +49,6 @@ public:
         and repaints the waveform to display updated cue positions */
     void updateCues(std::vector<double> _cues);
 
-    //// END OF CODE I WROTE MYSELF ////
 
 private:
     /** Creating an audio thumbnail */
@@ -62,7 +60,6 @@ private:
     /** position of the playhead */
     double position;
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** vector of doubles containing relative cue positions */
     std::vector<double> cues;
@@ -71,7 +68,6 @@ private:
     Colour colour;
     Colour colour2;
 
-    //// END OF CODE I WROTE MYSELF ////
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (WaveformDisplay)
 };

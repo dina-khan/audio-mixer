@@ -56,8 +56,6 @@ public:
     /** Returns relative position of audio player */
     double getPositionRelative();
 
-    //// START OF CODE I WROTE MYSELF ////
-    //// ADAPTED FROM DJAudioPlayer::getPositionRelative() ////
 
     ////I wrote the following two functions for use in DeckGUI////
 
@@ -67,7 +65,6 @@ public:
     /** Returns length of audio player in seconds */
     double getLengthInSeconds();
 
-    //// END OF CODE I WROTE MYSELF ////
 
 private:
     /** Audio format manager reference */

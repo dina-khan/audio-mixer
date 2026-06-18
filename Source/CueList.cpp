@@ -2,8 +2,6 @@
 
 //==============================================================================
 
-//// START OF CODE I WROTE MYSELF ////
-//// TAKING INSPIRATION FROM THE PLAYLIST CLASS ////
 
 /** Constructor 
 * Takes input pointer to an instance of DJAudioPlayer 
@@ -191,6 +189,5 @@ void CueList::clearCues()
     listCues.repaint();
 }
 
-//// END OF CODE I WROTE MYSELF ////
 
 

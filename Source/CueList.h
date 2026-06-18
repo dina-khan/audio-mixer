@@ -7,8 +7,6 @@ using namespace juce;
 
 //==============================================================================
 
-//// START OF CODE I WROTE MYSELF ////
-//// TAKING INSPIRATION FROM THE PLAYLIST CLASS ////
 
 /** The class cueList creates a component that represents and manages cues
 * Inherits from class TableListBoxModel to create and manage 
@@ -111,7 +109,6 @@ private:
     * (useful for printing cues to the table) */
     std::vector<double> cuePositions;
     
-    //// END OF CODE I WROTE MYSELF ////
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (CueList)
 };

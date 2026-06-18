@@ -124,7 +124,6 @@ double DJAudioPlayer::getPositionRelative()
     return transportSource.getCurrentPosition() / transportSource.getLengthInSeconds();
 }
 
-//// START OF CODE I WROTE MYSELF ////
 //// ADAPTED FROM DJAudioPlayer::getPositionRelative() ////
 
 /** Returns current position of audio player in seconds */
@@ -139,4 +138,3 @@ double DJAudioPlayer::getLengthInSeconds()
     return transportSource.getLengthInSeconds();
 }
 
-//// END OF CODE I WROTE MYSELF ////

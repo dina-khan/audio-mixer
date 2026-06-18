@@ -10,7 +10,6 @@
 * The constructor also adds child components to the GUI, and adds listeners
 */
 PlaylistComponent::PlaylistComponent (
-                                    //// START OF CODE I WROTE MYSELF ////
 
                                     DeckGUI* deckGUI, 
                                     File file, File URLfile, 
@@ -22,9 +21,7 @@ PlaylistComponent::PlaylistComponent (
                                     /** Storing input theme colours in private variables */
                                     colour(_colour), colour2(_colour2)
 
-                                    //// END OF CODE I WROTE MYSELF ////
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Extracts track names from input file to vector allTrackNames
     * Extracts track URLs from second input file to vector allTrackURLs */
@@ -52,7 +49,6 @@ PlaylistComponent::PlaylistComponent (
     searchPlaylist.addListener(this);
     addButton.addListener(this);
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** Destructor 
@@ -60,20 +56,17 @@ PlaylistComponent::PlaylistComponent (
 */
 PlaylistComponent::~PlaylistComponent()
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Saving the playlist tracks and URLs to the respective text files
         so it can be loaded the next time the application starts */
     savePlaylist(file, URLfile);
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** Drawing the playlist component
 * Takes input of graphic context */
 void PlaylistComponent::paint (juce::Graphics& g)
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Placeholder text for searching text editor */
     searchPlaylist.setTextToShowWhenEmpty("Search playlist", Colours::white);
@@ -84,13 +77,11 @@ void PlaylistComponent::paint (juce::Graphics& g)
     tableComponent.getHeader().setColour(TableHeaderComponent::backgroundColourId, colour);
     tableComponent.setColour(TableListBox::backgroundColourId, Colours::black);
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** Defines layout of child components when size changes */
 void PlaylistComponent::resized()
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** rowH stores a fifth of the playlist height,
         to help place elements according to five rows */
@@ -100,18 +91,15 @@ void PlaylistComponent::resized()
     tableComponent.setBounds(0, rowH, getWidth(), 3* rowH);
     addButton.setBounds(0, 4 * rowH, getWidth(), rowH);
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** gets number of rows in table */
 int PlaylistComponent::getNumRows()
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** setting number of rows to number of matching tracks */
     return matchingTrackNames.size();
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** paints table row backgrounds */
@@ -121,7 +109,6 @@ void PlaylistComponent::paintRowBackground(Graphics& g,
     int height,
     bool rowIsSelected)
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** conditional statements set the row background colour */
     /** to the first theme colour if selected, and the second theme colour otherwise */
@@ -134,7 +121,6 @@ void PlaylistComponent::paintRowBackground(Graphics& g,
         g.fillAll(colour2);
     }
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
 /** paints table cells */
@@ -145,15 +131,12 @@ void PlaylistComponent::paintCell(Graphics& g,
     int height,
     bool rowIsSelected)
 {
-    //// START OF CODE I WROTE MYSELF ////
 
     /** For each cell, the track name at index rowNumber in matchingTrackNames is drawn */
     g.drawText(matchingTrackNames[rowNumber], 2, 0, width, height, Justification::centredLeft, true);
 
-    //// END OF CODE I WROTE MYSELF ////
 }
 
-//// START OF CODE I WROTE MYSELF ////
 
 /** When a cell is clicked, the track represented by that cell is loaded to the deck */
 void PlaylistComponent::cellClicked(int rowNumber, int columnId, const MouseEvent&)
@@ -165,7 +148,6 @@ void PlaylistComponent::cellClicked(int rowNumber, int columnId, const MouseEven
     deckGUI->fileFromPlaylist(matchingTrackURLs[rowNumber]); 
 }
 
-//// END OF CODE I WROTE MYSELF ////
 
 /** When the table is updated, this funciton creates/updates 
 custom components for delete buttons to be contained in cells. */
@@ -180,7 +162,6 @@ Component* PlaylistComponent::refreshComponentForCell(int rowNumber,
         /** if there is no custom component in the cell */
         if (existingComponentToUpdate == nullptr)
         {
-            //// START OF CODE I WROTE MYSELF ////
 
             /** creating a button to delete the cue in the given row */
             TextButton* btn = new TextButton{ "Delete" };
@@ -197,7 +178,6 @@ Component* PlaylistComponent::refreshComponentForCell(int rowNumber,
                     tableComponent.updateContent();
                 };
 
-            //// END OF CODE I WROTE MYSELF ////
 
             /** storing the created button in the custom component */
             existingComponentToUpdate = btn;
@@ -215,7 +195,6 @@ void PlaylistComponent::buttonClicked(Button* button)
         auto fileChooserFlags = FileBrowserComponent::canSelectFiles;
         chooser.launchAsync(fileChooserFlags, [this](const FileChooser& chooser)
             {
-                //// START OF CODE I WROTE MYSELF ////
 
                 /** Storing the file */
                 File trackFile = chooser.getResult();
@@ -237,12 +216,9 @@ void PlaylistComponent::buttonClicked(Button* button)
                     tableComponent.updateContent();
                 }
 
-                //// END OF CODE I WROTE MYSELF ////
             });
     }
 }
-
-//// START OF CODE I WROTE MYSELF ////
 
 /** Event listener function for when the search box text is changed
 * Updates table component to show searched tracks */
@@ -435,8 +411,6 @@ std::vector<String> PlaylistComponent::extractFileContentsToVector(File file)
     /** Returning the vector of strings extracted from the file */
     return tracks;
 }
-
-//// END OF CODE I WROTE MYSELF ////
 
 
 

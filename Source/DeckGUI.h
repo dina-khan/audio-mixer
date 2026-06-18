@@ -27,11 +27,9 @@ public:
         AudioFormatManager & formatManagerToUse,
         AudioThumbnailCache & cacheToUse, 
 
-        //// START OF CODE I WROTE MYSELF ////
 
         Colour colour, Colour colour2);
 
-        //// END OF CODE I WROTE MYSELF ////
 
     /** Destructor */
     ~DeckGUI() override;
@@ -53,14 +51,12 @@ public:
     * takes input pointer to the adjusted slider */
     void sliderValueChanged(Slider* slider);
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** This function is called by the playlist component, takes an input URL
     * loads the corresponding track into the audio player and waveform display
     * also stops the play button and clears cues for the new track */
     void fileFromPlaylist(URL chosenFile);
 
-    //// END OF CODE I WROTE MYSELF ////
 
     /** This function is invoked repeatedly 
     * updates waveform, position slider, play button, audio player*/
@@ -81,7 +77,6 @@ private:
     /** Creating a slider to control position*/
     Slider posSlider;
 
-    //// START OF CODE I WROTE MYSELF ////
 
     /** Creating a label for the volume slider */
     Label volSliderLabel;
@@ -167,7 +162,6 @@ private:
     * If replaying is disabled, it calls pause to stop the player. */
     void trackReachedEnd();
 
-    //// END OF CODE I WROTE MYSELF ////
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DeckGUI);
 };
